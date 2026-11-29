@@ -1,6 +1,8 @@
 #!/usr/bin/python3
+"""Island Perimeter"""
 
 def island_perimeter(grid):
+    """Island Perimeter function"""
     perimeter = 0
     height = len(grid)
     try:
