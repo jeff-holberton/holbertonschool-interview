@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Island Perimeter"""
 
+
 def island_perimeter(grid):
     """Island Perimeter function"""
     perimeter = 0
@@ -19,7 +20,7 @@ def island_perimeter(grid):
                 if i - 1 >= 0 and grid[i - 1][j] == 0:
                     perimeter += 1
                 elif i - 1 < 0:
-                    perimeter +=1
+                    perimeter += 1
                 if j + 1 < width and row[j + 1] == 0:
                     perimeter += 1
                 elif j + 1 >= width:
