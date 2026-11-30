@@ -1,8 +1,21 @@
 #!/usr/bin/python3
-import math
 
 MARIA = 0
 BEN = 1
+
+
+def isqrt(n: int) -> int:
+    if n < 0:
+        raise ValueError("isqrt() argument must be nonnegative")
+    if n == 0:
+        return 0
+    
+    x = n
+    y = (x + 1) // 2
+    while y < x:
+        x = y
+        y = (x + n // x) // 2
+    return x
 
 
 def isPrime(n):
@@ -13,7 +26,7 @@ def isPrime(n):
     if n % 2 == 0 or n % 3 == 0:
         return False
 
-    limit = math.isqrt(n)
+    limit = isqrt(n)
     for i in range(5, limit + 1, 6):
         if n % i == 0 or n % (i + 2) == 0:
             return False
