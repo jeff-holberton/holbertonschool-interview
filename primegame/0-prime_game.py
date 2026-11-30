@@ -1,10 +1,12 @@
 #!/usr/bin/python3
+"""Prime Game"""
 
 MARIA = 0
 BEN = 1
 
 
 def isqrt(n: int) -> int:
+    """Function that returns the sqrt of a number rounded down"""
     if n < 0:
         raise ValueError("isqrt() argument must be nonnegative")
     if n == 0:
@@ -19,6 +21,7 @@ def isqrt(n: int) -> int:
 
 
 def isPrime(n):
+    """Function that checks if a number is prime"""
     if n <= 1:
         return False
     if n <= 3:
@@ -34,6 +37,7 @@ def isPrime(n):
 
 
 def round(n):
+    """Function for each round of the game"""
     primes = []
     for prime_guess in range(n):
         if isPrime(prime_guess):
@@ -45,6 +49,7 @@ def round(n):
 
 
 def isWinner(x, nums):
+    """Function that determines the winner"""
     maria_wins = 0
     ben_wins = 0
     for i in range(x):
