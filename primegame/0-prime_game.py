@@ -11,7 +11,6 @@ def isqrt(n: int) -> int:
         raise ValueError("isqrt() argument must be nonnegative")
     if n == 0:
         return 0
-    
     x = n
     y = (x + 1) // 2
     while y < x:
@@ -38,11 +37,11 @@ def isPrime(n):
 
 def round(n):
     """Function for each round of the game"""
-    primes = []
+    prime_count = 0
     for prime_guess in range(1, n + 1):
         if isPrime(prime_guess):
-            primes.append(prime_guess)
-    if not primes or len(primes) % 2 == 0:
+            prime_count += 1
+    if prime_count % 2 == 0:
         return BEN
     return MARIA
 
