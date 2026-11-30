@@ -39,10 +39,9 @@ def isPrime(n):
 def round(n):
     """Function for each round of the game"""
     primes = []
-    for prime_guess in range(n):
+    for prime_guess in range(1, n + 1):
         if isPrime(prime_guess):
             primes.append(prime_guess)
-
     if not primes or len(primes) % 2 == 0:
         return BEN
     return MARIA
@@ -57,8 +56,12 @@ def isWinner(x, nums):
             maria_wins += 1
         else:
             ben_wins += 1
-    return "Maria" if maria_wins > ben_wins else "Ben"
+    if ben_wins > maria_wins:
+        return "Ben"
+    if maria_wins > ben_wins:
+        return "Maria"
+    return None
 
 
 if __name__ == "__main__":
-    print("Winner: {}".format(isWinner(5, [2, 5, 1, 4, 3])))
+    print("Winner: {}".format(isWinner(10, [5, 5, 5, 5, 5, 2, 2, 2, 2, 2])))
